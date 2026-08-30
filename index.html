@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#111216" />
+<title>UNDENIABLE — 6 Week Athletic Plan</title>
+<style>
+:root{
+  --bg:#111216;
+  --panel:#1a1c21;
+  --panel2:#202229;
+  --line:#30333b;
+  --text:#f4f4f5;
+  --muted:#969aa5;
+  --dim:#656975;
+  --accent:#e56761;
+  --accentSoft:#3a2325;
+  --white:#f2f2f0;
+  --green:#68c78b;
+  --yellow:#e7bf61;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:860px;margin:0 auto;padding:18px 16px 102px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.brand{font-size:16px;letter-spacing:.22em;font-weight:900;color:#b3b6c0}
+.streak{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px}
+.heroCopy{color:var(--muted);font-size:14px;line-height:1.42;margin:10px 0 16px;max-width:760px}
+.weekTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:0 0 14px}
+.weekBtn{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  border-radius:14px;padding:10px 4px;font-size:14px;font-weight:800;
+}
+.weekBtn.active{background:var(--white);color:#16171b;border-color:var(--white)}
+.weekTitle{font-size:27px;line-height:1.05;letter-spacing:-.03em;margin:0}
+.weekTitle span{color:var(--dim);font-weight:500}
+.sub{color:var(--muted);font-size:14px;margin-top:5px}
+.dayStrip{
+  display:flex;gap:8px;overflow:auto;padding:8px 0 10px;margin:2px -16px 0;padding-left:16px;padding-right:16px;
+  scrollbar-width:none
+}
+.dayStrip::-webkit-scrollbar{display:none}
+.dayCard{
+  min-width:96px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:10px 10px;
+  color:var(--text);text-align:left
+}
+.dayCard.active{outline:2px solid var(--accent);background:#1d1f24}
+.dayName{font-size:11px;color:var(--muted);font-weight:900;letter-spacing:.11em}
+.dayFocus{font-size:15px;font-weight:800;margin-top:4px;line-height:1.15}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--dim);margin:7px auto 0}
+.dayCard.done .dot{background:var(--green)}
+.dayCard.rest .dayFocus{color:#c4c6cc}
+.sectionTitle{margin-top:14px;font-size:22px;color:var(--accent);font-weight:900}
+.sectionLead{font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.badge{display:inline-block;background:var(--accentSoft);color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.05em;padding:5px 8px;border-radius:9px;margin-right:5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0}
+.card h3{font-size:18px;margin:0 0 4px}
+.card p{color:var(--muted);line-height:1.45;margin:0}
+.exercise{border-top:1px solid var(--line);padding:12px 0}
+.exercise:first-child{border-top:0;padding-top:0}
+.exerciseHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.exerciseName{font-size:16px;font-weight:850}
+.exerciseMeta{font-size:12px;color:var(--muted);margin-top:3px}
+.compound{font-size:11px;background:#2a2d34;border:1px solid var(--line);color:#b7bac4;padding:5px 8px;border-radius:9px;white-space:nowrap}
+.target{color:var(--green);font-size:12px;font-weight:800;margin-top:4px}
+.last{color:var(--muted);font-size:11px;margin-top:4px}
+.setGrid{display:grid;grid-template-columns:42px 1fr 1fr 50px;gap:6px;align-items:center;margin-top:7px}
+input,select{
+  width:100%;background:#17191e;border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:8px;font:inherit
+}
+.setLabel,.rir{font-size:11px;color:var(--muted)}
+.btn{width:100%;border:0;border-radius:15px;padding:13px;font-size:16px;font-weight:900;margin-top:10px}
+.primary{background:var(--accent);color:white}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.progressRow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.progress{height:9px;background:#25272d;border-radius:999px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;background:var(--accent);width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:11px}
+.kpi b{display:block;font-size:20px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check input{width:20px;height:20px}
+.restPanel{text-align:center;padding:36px 20px}
+.restIcon{font-size:42px}
+.mini{font-size:12px;color:var(--muted)}
+.win{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.win:first-child{border-top:0}
+.bottomNav{
+  position:fixed;left:0;right:0;bottom:0;background:rgba(25,27,32,.96);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);z-index:10
+}
+.bottomNavInner{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.navBtn{border:0;background:transparent;color:var(--dim);padding:13px 4px 17px;font-size:12px;font-weight:800}
+.navBtn span{display:block;font-size:24px;margin-bottom:2px}
+.navBtn.active{color:var(--text)}
+.view{display:none}.view.active{display:block}
+@media(max-width:500px){
+  .app{padding-top:16px}
+  .heroCopy{font-size:13px;line-height:1.38}
+  .weekTitle{font-size:25px}
+  .weekBtn{padding:9px 3px;font-size:13px}
+  .dayCard{min-width:92px;padding:9px}
+  .sectionTitle{font-size:21px}
+  .sectionLead{font-size:13px}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">UNDENIABLE</div>
+    <div class="streak" id="streak">🔥 0 day streak</div>
+  </div>
+
+  <div class="heroCopy">
+    <b style="color:var(--text)">Undeniable</b> means building such obvious proof of discipline, fitness and self-respect that your progress can no longer be ignored — by you or anyone else. This six-week block is about rebuilding momentum and becoming harder to doubt.
+  </div>
+
+  <div id="trainView" class="view active">
+    <div class="weekTabs" id="weekTabs"></div>
+
+    <h1 class="weekTitle" id="weekTitle">Week 1 <span>— Build</span></h1>
+    <div class="sub" id="weekSub">0/5 training sessions logged this week</div>
+
+    <div class="dayStrip" id="dayStrip"></div>
+
+    <div id="todayContent"></div>
+  </div>
+
+  <div id="progressView" class="view">
+    <h1 class="weekTitle">Progress <span>— proof</span></h1>
+    <div class="sub">Your job is to collect evidence.</div>
+
+    <div class="card">
+      <div class="kpis" style="grid-template-columns:repeat(2,1fr)">
+        <div class="kpi"><small>Strength sessions</small><b id="totalStrength">0</b></div>
+        <div class="kpi"><small>Runs</small><b id="totalRuns">0</b></div>
+        <div class="kpi"><small>Rehab</small><b id="totalRehab">0</b></div>
+        <div class="kpi"><small>Optional HIIT</small><b id="totalHiit">0</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Body composition</h3>
+      <div class="setGrid" style="grid-template-columns:1fr 1fr">
+        <div><div class="mini">Weight (kg)</div><input id="weightInput" type="number" step="0.1" placeholder="90.0"></div>
+        <div><div class="mini">Waist (cm)</div><input id="waistInput" type="number" step="0.1" placeholder="e.g. 95"></div>
+      </div>
+      <button class="btn secondary" onclick="saveBody()">Save measurements</button>
+      <div id="bodySaved" class="mini" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>Recent wins</h3>
+      <div id="wins"></div>
+    </div>
+  </div>
+
+  <div id="whyView" class="view">
+    <h1 class="weekTitle">My Why <span>— undeniable</span></h1>
+    <div class="card">
+      <h3>What this block is for</h3>
+      <p>To come out of this period leaner, fitter, stronger and more disciplined — not simply because training went well, but because you proved to yourself that you can create momentum when life is uncertain.</p>
+    </div>
+    <div class="card">
+      <h3>The athletic target</h3>
+      <p>Lose body fat, keep or improve strength, improve easy-running fitness, build resilient legs and ankles, and develop an athletic rather than bodybuilding-focused physique.</p>
+    </div>
+    <div class="card">
+      <h3>Non-negotiables</h3>
+      <div class="check"><input type="checkbox" disabled checked><div>3 strength sessions per week</div></div>
+      <div class="check"><input type="checkbox" disabled checked><div>2 easy runs per week</div></div>
+      <div class="check"><input type="checkbox" disabled checked><div>4 short ankle-rehab exposures per week</div></div>
+      <div class="check"><input type="checkbox" disabled checked><div>Optional rep-based HIIT when recovery allows</div></div>
+      <div class="check"><input type="checkbox" disabled checked><div>Progress measured, not guessed</div></div>
+    </div>
+  </div>
+
+  <div id="settingsView" class="view">
+    <h1 class="weekTitle">Settings</h1>
+    <div class="card">
+      <h3>Plan start date</h3>
+      <p class="mini" style="margin-bottom:9px">Week 1 defaults to Monday 24 August 2026.</p>
+      <input type="date" id="startDate">
+      <button class="btn secondary" onclick="saveStartDate()">Update start date</button>
+    </div>
+    <div class="card">
+      <h3>Reset</h3>
+      <p class="mini">This removes all local training logs from this browser.</p>
+      <button class="btn secondary" onclick="resetAll()">Reset all data</button>
+    </div>
+  </div>
+</div>
+
+<div class="bottomNav">
+  <div class="bottomNavInner">
+    <button class="navBtn active" onclick="switchView('trainView',this)"><span>💪</span>Train</button>
+    <button class="navBtn" onclick="switchView('progressView',this)"><span>📈</span>Progress</button>
+    <button class="navBtn" onclick="switchView('whyView',this)"><span>🎯</span>My Why</button>
+    <button class="navBtn" onclick="switchView('settingsView',this)"><span>⚙️</span>Settings</button>
+  </div>
+</div>
+
+<script>
+const STORE="undeniable6WeekV2";
+let data=JSON.parse(localStorage.getItem(STORE)||"{}");
+data.startDate=data.startDate||"2026-08-24";
+data.sessions=data.sessions||{};
+data.exerciseLogs=data.exerciseLogs||{};
+data.wins=data.wins||[];
+data.body=data.body||[];
+
+const weekThemes=[
+  ["Build","Establish clean baselines and leave the gym wanting a little more."],
+  ["Build","Add reps before load. Keep running easy."],
+  ["Push","Progress the big lifts and extend the long run slightly."],
+  ["Consolidate","Slightly lower fatigue. Keep quality high."],
+  ["Push On","Return to progression and collect more PRs."],
+  ["Prove It","Finish the block stronger, leaner and fitter than you started."]
+];
+
+const baseWeek = {
+  0:{name:"Lower",type:"strength",title:"Lower Strength",lead:"Your key lower-body session: posterior chain, single-leg strength and lower-leg durability.",
+    exercises:[
+      ["Trap-Bar Deadlift",3,"5–8",true],
+      ["Hip Thrust",3,"6–10",true],
+      ["Bulgarian Split Squat",3,"6–10 / leg",true],
+      ["Step-Up",2,"8–10 / leg",true],
+      ["Hamstring Curl",3,"8–12",false],
+      ["Standing Calf Raise",3,"10–15",false],
+      ["Tibialis Raise",2,"15–20",false],
+      ["Pallof Press / Cable Chop",2,"10–15 / side",false]
+    ],
+    rehab:false
+  },
+  1:{name:"Easy Run",type:"run",title:"Easy Aerobic Run",lead:"Conversational effort. You should finish feeling better than when you started.",runKind:"easy"},
+  2:{name:"Upper",type:"strength",title:"Upper Strength",lead:"Heavy compounds first. Build a strong athletic upper body without chasing unnecessary chest volume.",
+    exercises:[
+      ["Overhead Press",3,"5–8",true],
+      ["Bent-Over Row",3,"6–10",true],
+      ["Incline Dumbbell Press",3,"6–10",true],
+      ["Pull-Up / Lat Pulldown",3,"6–10",true],
+      ["Lateral Raise",2,"12–15",false],
+      ["Face Pull / Reverse Fly",2,"12–15",false]
+    ],
+    rehab:true
+  },
+  3:{name:"Rest",type:"rest",title:"Recovery Day",lead:"Walk, move, recover. Training adaptation needs space."},
+  4:{name:"Full Body",type:"strength",title:"Full Body Strength",lead:"A controlled second lower-body exposure with enough upper work to maintain strength and shape.",
+    exercises:[
+      ["Hack Squat / Leg Press",3,"6–10",true],
+      ["Romanian Deadlift",3,"6–10",true],
+      ["Flat Dumbbell Bench Press",2,"6–10",true],
+      ["Chest-Supported Row",3,"8–12",true],
+      ["Neutral-Grip Lat Pulldown",2,"8–12",false],
+      ["Reverse Lunge",2,"8 / leg",false],
+      ["Standing Calf Raise",3,"10–15",false],
+      ["Farmer Carry",3,"30–45 sec",false]
+    ],
+    rehab:true
+  },
+  5:{name:"Optional HIIT",type:"hiit",title:"Optional Athletic HIIT",lead:"A bonus conditioning session for days you feel fresh. It does not count toward your five core sessions."},
+  6:{name:"Long Run",type:"run",title:"Long Easy Run",lead:"Easy endurance. No racing the watch.",runKind:"long",rehab:true}
+};
+
+const runMinutes={
+  easy:[35,40,40,35,40,45],
+  long:[55,60,65,55,65,75]
+};
+
+let selectedWeek=currentWeekIndex();
+let selectedDay=currentDayIndex();
+
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+function dateOnly(s){const d=new Date(s+"T00:00:00"); return d}
+function currentWeekIndex(){
+  const start=dateOnly(data.startDate), now=new Date();
+  const diff=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);
+  return Math.max(0,Math.min(5,Math.floor(diff/7)));
+}
+function currentDayIndex(){
+  const d=new Date(); return (d.getDay()+6)%7; // Monday = 0
+}
+function weekDayKey(w,d){return `w${w+1}d${d}`}
+function isDone(w,d){return !!data.sessions[weekDayKey(w,d)]}
+function countWeek(w){
+  let c=0; for(let d=0;d<7;d++) if(!["rest","hiit"].includes(baseWeek[d].type) && isDone(w,d)) c++;
+  return c;
+}
+function renderWeeks(){
+  const box=document.getElementById("weekTabs"); box.innerHTML="";
+  for(let i=0;i<6;i++){
+    const b=document.createElement("button");
+    b.className="weekBtn"+(i===selectedWeek?" active":"");
+    b.textContent="W"+(i+1);
+    b.onclick=()=>{selectedWeek=i; renderAll()};
+    box.appendChild(b)
+  }
+}
+function renderHeader(){
+  const [theme,desc]=weekThemes[selectedWeek];
+  document.getElementById("weekTitle").innerHTML=`Week ${selectedWeek+1} <span>— ${theme}</span>`;
+  document.getElementById("weekSub").textContent=`${countWeek(selectedWeek)}/5 training sessions logged this week`;
+}
+function renderDays(){
+  const names=["MON","TUE","WED","THU","FRI","SAT","SUN"];
+  const strip=document.getElementById("dayStrip"); strip.innerHTML="";
+  for(let d=0;d<7;d++){
+    const spec=baseWeek[d], b=document.createElement("button");
+    b.className="dayCard"+(d===selectedDay?" active":"")+(isDone(selectedWeek,d)?" done":"")+(spec.type==="rest"?" rest":"");
+    b.innerHTML=`<div class="dayName">${names[d]}</div><div class="dayFocus">${spec.name}</div><div class="dot"></div>`;
+    b.onclick=()=>{selectedDay=d; renderAll()};
+    strip.appendChild(b)
+  }
+  setTimeout(()=>{document.querySelector(".dayCard.active")?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})},50)
+}
+function sessionIntro(title,lead){
+  return `<div class="sectionTitle">${title}</div><div class="sectionLead">${lead}</div>`;
+}
+function renderToday(){
+  const spec=baseWeek[selectedDay], box=document.getElementById("todayContent");
+  const todayIsActual=selectedWeek===currentWeekIndex() && selectedDay===currentDayIndex();
+  const todayTag=todayIsActual?`<span class="badge">TODAY</span>`:"";
+  if(spec.type==="rest"){
+    box.innerHTML=sessionIntro(spec.title,spec.lead)+`
+    <div class="card restPanel"><div class="restIcon">🌿</div><h3 style="margin-top:10px">Recover on purpose</h3>
+      <p>Walk, stay mobile, eat well and sleep. You are not missing training — this is part of it.</p>
+    </div>`;
+    return;
+  }
+  if(spec.type==="run"){renderRun(spec,todayTag);return}
+  if(spec.type==="hiit"){renderHIIT(spec,todayTag);return}
+  renderStrength(spec,todayTag);
+}
+function renderStrength(spec,todayTag){
+  let h=sessionIntro(spec.title,`${todayTag}${spec.lead}`);
+  h+=`<div class="card" style="padding:10px 12px"><span class="badge">COMPOUNDS FIRST</span><span class="badge">~2 RIR</span>
+      <p style="margin-top:6px;font-size:12px">Beat the previous session with cleaner reps, an extra rep, or a small load increase.</p></div>`;
+  h+=`<div class="card">`;
+  spec.exercises.forEach((e,i)=>{
+    const exId=`${selectedDay}_${i}`, prev=data.exerciseLogs[exId];
+    let last="No previous log";
+    if(prev?.sets?.length) last=prev.sets.map(x=>`${x.w||0}kg × ${x.r||0}`).join(" · ");
+    h+=`<div class="exercise">
+      <div class="exerciseHead"><div><div class="exerciseName">${e[0]}</div><div class="exerciseMeta">${e[1]} sets × ${e[2]}</div></div>${e[3]?'<span class="compound">COMPOUND</span>':''}</div>
+      <div class="last">Last: ${last}</div>
+      <div class="target">${prev?'Target: add 1 rep somewhere, or load when the range is completed':'Target: establish a clean baseline'}</div>`;
+    for(let s=0;s<e[1];s++){
+      h+=`<div class="setGrid"><div class="setLabel">Set ${s+1}</div>
+        <input id="w_${i}_${s}" type="number" step="0.5" placeholder="kg">
+        <input id="r_${i}_${s}" type="number" placeholder="reps">
+        <div class="rir">RIR 2</div></div>`;
+    }
+    h+=`</div>`;
+  });
+  h+=`</div>`;
+  if(spec.rehab) h+=rehabCard();
+  h+=`<button class="btn primary" onclick="completeStrength()">Complete session</button>`;
+  document.getElementById("todayContent").innerHTML=h;
+}
+function rehabCard(){
+  return `<div class="card"><h3>Ankle rehab</h3>
+  <div class="check"><input type="checkbox" id="reh1"><div>Straight-leg calf raise — 2 × 12–15</div></div>
+  <div class="check"><input type="checkbox" id="reh2"><div>Bent-knee soleus raise — 2 × 12–15</div></div>
+  <div class="check"><input type="checkbox" id="reh3"><div>Tibialis raise — 2 × 15–20</div></div>
+  <div class="check"><input type="checkbox" id="reh4"><div>Single-leg balance — 2 × 30–45 sec</div></div>
+  </div>`;
+}
+function completeStrength(){
+  const spec=baseWeek[selectedDay], wins=[];
+  spec.exercises.forEach((e,i)=>{
+    const exId=`${selectedDay}_${i}`, old=data.exerciseLogs[exId];
+    const sets=[];
+    for(let s=0;s<e[1];s++){
+      const w=+document.getElementById(`w_${i}_${s}`).value||0;
+      const r=+document.getElementById(`r_${i}_${s}`).value||0;
+      sets.push({w,r});
+    }
+    if(old?.sets){
+      const oldVol=old.sets.reduce((a,x)=>a+x.w*x.r,0);
+      const newVol=sets.reduce((a,x)=>a+x.w*x.r,0);
+      if(newVol>oldVol && newVol>0) wins.push(`🏆 ${e[0]} volume PR`);
+    }
+    data.exerciseLogs[exId]={sets,date:new Date().toISOString()};
+  });
+  data.sessions[weekDayKey(selectedWeek,selectedDay)]={type:"strength",date:new Date().toISOString()};
+  wins.forEach(x=>data.wins.unshift(x));
+  data.wins.unshift(`💪 Week ${selectedWeek+1} ${spec.name} completed`);
+  if(spec.rehab) data.wins.unshift("🦶 Ankle rehab exposure completed");
+  data.wins=data.wins.slice(0,20); save(); renderAll();
+  alert(wins.length?`Session saved — ${wins.length} PR${wins.length>1?"s":""} logged 🏆`:"Session saved.");
+}
+function renderRun(spec,todayTag){
+  const mins=runMinutes[spec.runKind][selectedWeek];
+  let h=sessionIntro(spec.title,`${todayTag}${spec.lead}`);
+  h+=`<div class="card">
+    <span class="badge">${spec.runKind==="easy"?"EASY AEROBIC":"LONG EASY"}</span>
+    <h3 style="margin-top:12px">${mins} minutes</h3>
+    <p>Keep it conversational. Do not turn this into a fitness test. Pace is secondary to controlled effort.</p>
+    <div class="setGrid" style="grid-template-columns:1fr 1fr;margin-top:16px">
+      <div><div class="mini">Distance (km)</div><input id="runKm" type="number" step="0.01"></div>
+      <div><div class="mini">Avg HR</div><input id="runHr" type="number"></div>
+    </div>
+    <div style="margin-top:12px"><div class="mini">How did it feel? 1 = rough, 5 = effortless</div><input id="runFeel" type="number" min="1" max="5"></div>
+  </div>`;
+  if(spec.rehab) h+=rehabCard();
+  h+=`<button class="btn primary" onclick="completeRun('${spec.runKind}',${mins})">Complete run</button>`;
+  document.getElementById("todayContent").innerHTML=h;
+}
+function completeRun(kind,mins){
+  data.sessions[weekDayKey(selectedWeek,selectedDay)]={
+    type:"run",kind,mins,km:+document.getElementById("runKm").value||0,
+    hr:+document.getElementById("runHr").value||0,feel:+document.getElementById("runFeel").value||0,
+    date:new Date().toISOString()
+  };
+  data.wins.unshift(`🏃 ${kind==="easy"?"Easy":"Long"} run completed — ${mins} min`);
+  if(baseWeek[selectedDay].rehab) data.wins.unshift("🦶 Ankle rehab exposure completed");
+  data.wins=data.wins.slice(0,20); save(); renderAll(); alert("Run saved.");
+}
+
+function renderHIIT(spec,todayTag){
+  const done=isDone(selectedWeek,selectedDay);
+  const h=sessionIntro(spec.title,`${todayTag}${spec.lead}`)+`
+    <div class="card">
+      <span class="badge">OPTIONAL</span><span class="badge">REP-BASED</span>
+      <h3 style="margin-top:14px">4 rounds — quality over chaos</h3>
+      <p>Move through the work at a strong but controlled pace. Take enough recovery between rounds to keep the row powerful and every box jump crisp.</p>
+    </div>
+
+    <div class="card">
+      <div class="exercise">
+        <div class="exerciseName">500m Row</div>
+        <div class="exerciseMeta">Open every round on the rower.</div>
+      </div>
+      <div class="exercise">
+        <div class="exerciseName">10 Box Jumps</div>
+        <div class="exerciseMeta">Land softly and step down. Stop if your ankle does not feel stable.</div>
+      </div>
+      <div class="exercise">
+        <div class="exerciseName">15 Kettlebell Swings</div>
+        <div class="exerciseMeta">Explosive hips, neutral spine.</div>
+      </div>
+      <div class="exercise">
+        <div class="exerciseName">10 Push-Ups</div>
+        <div class="exerciseMeta">Controlled reps; elevate hands if needed to keep quality high.</div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="mini">Rounds completed</div>
+        <select id="hiitRounds">
+          <option value="2">2 rounds</option>
+          <option value="3">3 rounds</option>
+          <option value="4" selected>4 rounds</option>
+        </select>
+      </div>
+
+      <p class="mini" style="margin-top:14px">
+        Total at 4 rounds: 2,000m rowing · 40 box jumps · 60 swings · 40 push-ups.
+        This is deliberately optional and does not affect your weekly 5/5 score.
+      </p>
+    </div>
+    <button class="btn primary" onclick="completeHIIT()">${done?"Log another HIIT session":"Complete optional HIIT"}</button>`;
+  document.getElementById("todayContent").innerHTML=h;
+}
+
+function completeHIIT(){
+  const rounds=+document.getElementById("hiitRounds").value||4;
+  data.sessions[weekDayKey(selectedWeek,selectedDay)]={
+    type:"hiit",rounds,date:new Date().toISOString()
+  };
+  data.wins.unshift(`🔥 Optional HIIT completed — ${rounds} rounds`);
+  data.wins=data.wins.slice(0,20);
+  save();
+  renderAll();
+  alert("HIIT session saved.");
+}
+
+function calcStreak(){
+  const keys=Object.values(data.sessions).map(x=>x.date).filter(Boolean).map(x=>new Date(x).toDateString());
+  const unique=new Set(keys); let streak=0; const d=new Date();
+  for(let i=0;i<30;i++){
+    const probe=new Date(d); probe.setDate(d.getDate()-i);
+    if(unique.has(probe.toDateString())) streak++; else if(i>0) break;
+  }
+  return streak;
+}
+function renderStreak(){const s=calcStreak();document.getElementById("streak").textContent=`🔥 ${s} day streak`}
+function switchView(id,btn){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".navBtn").forEach(b=>b.classList.remove("active")); btn.classList.add("active");
+  if(id==="progressView") renderProgress();
+}
+function renderProgress(){
+  const vals=Object.values(data.sessions);
+  document.getElementById("totalStrength").textContent=vals.filter(x=>x.type==="strength").length;
+  document.getElementById("totalRuns").textContent=vals.filter(x=>x.type==="run").length;
+  document.getElementById("totalRehab").textContent=data.wins.filter(x=>x.includes("Ankle rehab")).length;
+  document.getElementById("totalHiit").textContent=vals.filter(x=>x.type==="hiit").length;
+  const latest=data.body[data.body.length-1];
+  document.getElementById("weightInput").value=latest?.weight||"";
+  document.getElementById("waistInput").value=latest?.waist||"";
+  document.getElementById("wins").innerHTML=data.wins.length?data.wins.map(x=>`<div class="win">${x}</div>`).join(""):`<div class="mini">Your wins will appear here as you train.</div>`;
+}
+function saveBody(){
+  const entry={weight:+document.getElementById("weightInput").value||null,waist:+document.getElementById("waistInput").value||null,date:new Date().toISOString()};
+  data.body.push(entry); save(); document.getElementById("bodySaved").textContent="Saved. Keep collecting evidence.";
+}
+function saveStartDate(){
+  data.startDate=document.getElementById("startDate").value||"2026-08-24";save();
+  selectedWeek=currentWeekIndex();selectedDay=currentDayIndex();renderAll();
+}
+function resetAll(){
+  if(confirm("Reset all UNDENIABLE training data on this browser?")){
+    localStorage.removeItem(STORE); location.reload();
+  }
+}
+function renderAll(){
+  document.getElementById("startDate").value=data.startDate;
+  renderWeeks();renderHeader();renderDays();renderToday();renderStreak();
+}
+renderAll();
+</script>
+</body>
+</html>
